@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GODENERGON/Fieldproof/schemas/problema.schema.json",
+  "title": "Problema",
+  "description": "problema = campo × coltura × periodo × obiettivo × vincolo",
+  "type": "object",
+  "required": ["id", "titolo", "tipo", "campo", "dominio", "metrica", "vincoli"],
+  "properties": {
+    "id": { "type": "string" },
+    "titolo": { "type": "string" },
+    "tipo": { "enum": ["reale", "virtuale"], "description": "Reale = legato a un campo con valore di partenza misurato" },
+    "fonte": { "enum": ["sensori", "agronomia", "effetto-collaterale", "community", "azienda", "ai"] },
+    "campo": { "type": "string", "description": "id del Campo" },
+    "zona": { "type": "string", "examples": ["terrazza-3"] },
+    "dominio": { "enum": ["acqua", "temperatura", "suolo", "parassiti", "luce"] },
+    "coltura": { "type": "string" },
+    "periodo": {
+      "type": "object",
+      "required": ["da", "a"],
+      "properties": { "da": { "type": "string", "description": "MM-DD" }, "a": { "type": "string", "description": "MM-DD" } }
+    },
+    "metrica": {
+      "type": "object",
+      "required": ["nome", "unita", "verso"],
+      "properties": {
+        "nome": { "type": "string", "examples": ["giorni di stress idrico"] },
+        "unita": { "type": "string", "examples": ["giorni", "litri", "°C"] },
+        "verso": { "enum": ["min", "max"] },
+        "valore_partenza": { "type": ["number", "null"], "description": "Misurato sul campo; obbligatorio per i problemi reali" },
+        "obiettivo": { "type": ["number", "null"] }
+      }
+    },
+    "vincoli": {
+      "type": "object",
+      "properties": {
+        "costo_max_eur": { "type": ["number", "null"] },
+        "materiale_max_kg": { "type": ["number", "null"] },
+        "ingombro_max_celle": { "type": ["integer", "null"] },
+        "corrente": { "type": "boolean", "default": false },
+        "materiali_ammessi": { "type": "array", "items": { "type": "string" } },
+        "altro": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "posti_campo": { "type": "integer", "minimum": 0 },
+    "scadenza_proposte": { "type": "string", "format": "date" },
+    "sponsor": { "type": ["string", "null"] },
+    "origine": { "type": ["string", "null"], "description": "id della Prova da cui nasce, se effetto collaterale" }
+  },
+  "if": { "properties": { "tipo": { "const": "reale" } } },
+  "then": { "properties": { "metrica": { "required": ["valore_partenza"] } } }
+}

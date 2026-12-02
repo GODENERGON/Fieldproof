@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fieldproof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE documento di progetto da leggere e condividere, calmo e preciso
+   IDEA il cartello di un campo prova agricolo: parcelle, codici, verdetti
+   PICTURE il ciclo in 7 stazioni come anello d'acqua attorno alla terra che giudica
+   COLOUR fascia verde campo, bianco, acqua blu come supporto, giallo sole per ciò che conta
+   TYPE Barlow Condensed (segnaletica di campo) + Inter
+   LAYOUT titolo in alto nella fascia verde, ciclo a tutta larghezza sotto; su telefono ciclo verticale */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1712);--ink:light-dark(#14241a,#e6efe8);--mute:light-dark(#4d6156,#a9bcb0);--line:light-dark(#d5e0d8,#2a3a30);--field:light-dark(#1d5a36,#143f27);--field2:light-dark(#2f7a46,#2c6e42);--water:light-dark(#1f78c1,#5aa9e6);--sun:#f2b705;--panel:light-dark(#f1f6f2,#15221a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(48px,8vw,88px);font-weight:700}
+h2{font-size:clamp(32px,4.4vw,46px);font-weight:700;margin-bottom:14px}
+h3{font-size:24px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--field);color:#f3f8f4}
+.hero .lead{font-size:clamp(18px,2.2vw,22px);max-width:40ch;margin-top:14px;color:#dbe9df}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.facts div{border-top:2px solid var(--sun);padding-top:8px}
+.facts b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif;color:#fff}
+.facts span{font-size:14px;color:#cfe1d4}
+.fig{position:relative;min-height:460px;margin-top:22px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:Inter,sans-serif}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;text-decoration:none;font-size:14px;padding:10px 12px;border-radius:6px;color:var(--mute)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--panel);color:var(--ink);outline:2px solid var(--water)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card p{font-size:15px;margin:0}
+#steps .card:last-child{grid-column:1/-1}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--field2);color:#fff;margin-bottom:8px}
+.tag.later{background:var(--mute)}
+.big{font-size:clamp(19px,2.2vw,22px);max-width:60ch}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 20px}
+.formula span{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-weight:600}
+.formula i{font-style:normal;color:var(--water);font-weight:700;font-size:20px}
+.formula .res{background:var(--field2);color:#fff;border-color:var(--field2)}
+ol.src{padding-left:20px;margin:0}
+ol.src li{margin-bottom:8px}
+.clock{margin:12px 0 22px}
+.clock .lab{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin-bottom:6px}
+.ticks{display:flex;gap:3px;height:34px}
+.ticks i{flex:1;background:var(--water);border-radius:2px;opacity:.85}
+.slow{position:relative;height:34px;background:var(--panel);border:1px solid var(--line);border-radius:4px}
+.slow b{position:absolute;right:0;top:-6px;bottom:-6px;width:10px;background:var(--sun);border-radius:3px}
+.funnel div{height:42px;margin:0 auto 6px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:600;text-align:center;padding:0 10px;white-space:nowrap}
+.note{font-size:13px;color:var(--mute)}
+.bars .row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin-bottom:10px}
+.bars .bar{height:22px;background:var(--panel);border-radius:4px;overflow:hidden}
+.bars .bar i{display:block;height:100%;background:var(--field2)}
+.bars .row:first-child .bar i{background:var(--sun)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:8px;padding:8px 14px;font:700 26px/1 "Barlow Condensed",sans-serif;margin-top:8px}
+.badge em{font-style:normal;background:var(--sun);color:#14241a;padding:4px 8px;border-radius:4px}
+.seasons{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;margin-bottom:22px}
+.season{border-radius:10px;padding:16px;border:1px solid var(--line)}
+.season.s1{background:var(--field);color:#f3f8f4;border-color:var(--field)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.s1 .chips span{background:#fff;color:#14241a;border-color:#fff}
+.chips small{color:var(--mute);margin-left:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.ok{color:var(--field2);font-weight:600;white-space:nowrap}
+td.wait{color:var(--water);font-weight:600;white-space:nowrap}
+td.cut{color:#c0392b;font-weight:600;white-space:nowrap}
+.arch{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.arch .box{flex:1 1 170px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.arch .box b{display:block;margin-bottom:4px}
+.arch .box span{font-size:14px;color:var(--mute)}
+.arch .arr{flex:none;align-self:center;color:var(--water);font-size:24px;font-weight:700}
+.arch .core{background:var(--field2);border-color:var(--field2);color:#fff}
+.arch .core span{color:#e1efe5}
+.road{list-style:none;padding:0;margin:0}
+.road li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.road .when{font:700 24px/1.1 "Barlow Condensed",sans-serif}
+.road .when small{display:block;font:14px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.road p{margin:0 0 4px}
+.road .ok{font-size:14px;color:var(--mute)}
+footer{background:var(--field);color:#dbe9df;font-size:14px}
+footer a{color:#fff}
+@media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}.hero .top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.two,.seasons{grid-template-columns:minmax(0,1fr)}.road li{grid-template-columns:minmax(0,1fr);gap:4px}.facts b{font-size:28px}.funnel div{font-size:13px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-weight:400}.stack td:empty{display:none}.bars .row{grid-template-columns:minmax(0,1fr) 3em}.bars .bar{grid-column:1/-1;grid-row:2}.fig{min-height:600px}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none!important}}
+@keyframes flow{to{stroke-dashoffset:-40}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<div class="top">
+<div>
+<h1>Fieldproof</h1>
+<p class="lead">Progetti soluzioni per orti veri. Le provi nel gemello digitale, e le migliori vengono costruite e messe alla prova nella terra.</p>
+</div>
+<div class="facts">
+<div><b>6</b><span>orti reali nella rete</span></div>
+<div><b>7</b><span>passi del ciclo</span></div>
+<div><b>3</b><span>leghe in gara</span></div>
+</div>
+</div>
+<div class="fig" id="cyc" role="img" aria-label="Il ciclo di Fieldproof: problema, progetto, prova virtuale, selezione, prova sul campo, verdetto, calibrazione, e di nuovo problema"><svg id="cycsvg"></svg></div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sezioni">
+<a href="#idea">Idea</a><a href="#ciclo">Ciclo</a><a href="#orologi">Due orologi</a><a href="#leghe">Leghe</a><a href="#problemi">Problemi</a><a href="#validazione">Validazione</a><a href="#punteggio">Punteggio</a><a href="#campi">Campi</a><a href="#scelte">Scelte</a><a href="#architettura">Architettura</a><a href="#roadmap">Roadmap</a><a href="#aperto">Aperto</a>
+</nav>
+
+<main>
+<section class="band" id="idea"><div class="wrap two">
+<div>
+<h2>Le idee sono infinite. La terra no.</h2>
+<p class="big">Un modello AI genera mille soluzioni in un minuto. Nessun modello può produrre un luglio vero a Costalunga. Fieldproof costruisce il suo valore sulla risorsa davvero scarsa: la verifica nella realtà.</p>
+</div>
+<div class="three" style="grid-template-columns:minmax(0,1fr)">
+<div class="card"><h3>Chiunque propone</h3><p>Con qualsiasi strumento, AI compresa. Conta il giudizio, non chi ha scritto la prima bozza.</p></div>
+<div class="card"><h3>Solo la terra assegna i titoli</h3><p>Prova con zona di controllo, misure standard, verdetto pubblico anche se negativo.</p></div>
+<div class="card"><h3>Ogni prova rende il gioco più vero</h3><p>Lo scarto tra previsto e misurato corregge il gemello digitale di quel campo.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="ciclo" style="background:var(--panel)"><div class="wrap">
+<h2>Un ciclo che si chiude nel terreno</h2>
+<div class="three" id="steps"></div>
+</div></section>
+
+<section class="band" id="orologi"><div class="wrap two">
+<div>
+<h2>Due orologi, un solo gioco</h2>
+<p>Nel gioco una stagione dura minuti, nella realtà dura mesi. Il virtuale allena ogni giorno con problemi infiniti; il reale assegna i titoli con pochi verdetti attesi. La lentezza del campo è ciò che rende prezioso un verdetto.</p>
+<p class="note">Il verdetto arriva come evento: «È arrivato il verdetto di Costalunga».</p>
+</div>
+<div>
+<div class="clock"><div class="lab"><b>Orologio virtuale</b><span>una stagione ogni pochi minuti</span></div><div class="ticks" id="ticks"></div></div>
+<div class="clock"><div class="lab"><b>Orologio reale</b><span>una stagione, un verdetto</span></div><div class="slow"><b title="Verdetto"></b></div></div>
+</div>
+</div></section>
+
+<section class="band" id="leghe" style="background:var(--panel)"><div class="wrap">
+<h2>Chi coltiva meglio: le persone con l'AI o l'AI da sola?</h2>
+<div class="three">
+<div class="card"><span class="tag">Stagione 1</span><h3>Umani</h3><p>Giocatori e maker, con qualsiasi strumento. Dimostrano il valore del giudizio e della conoscenza locale.</p></div>
+<div class="card"><span class="tag">Stagione 1</span><h3>Macchine</h3><p>Modelli AI in loop autonomo, nell'arena: leggono il problema, propongono, simulano. Dimostrano quanto arriva l'AI da sola nel mondo fisico.</p></div>
+<div class="card"><span class="tag later">Stagione 2</span><h3>Aziende</h3><p>Prototipi e campioni commerciali con il protocollo standard. Risultati sempre pubblicati, prove sponsorizzate etichettate.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="problemi"><div class="wrap two">
+<div>
+<h2>Un motore che non finisce i problemi</h2>
+<p>Un problema non è una voce di un elenco: è una combinazione. Cambiando un solo elemento nasce un problema nuovo e sensato.</p>
+<div class="formula"><span>campo</span><i>×</i><span>coltura</span><i>×</i><span>periodo</span><i>×</i><span>obiettivo</span><i>×</i><span>vincolo</span><i>=</i><span class="res">problema</span></div>
+<p class="note">Esempio: Costalunga × fagioli × luglio × zero giorni di stress idrico × solo materiali di recupero.</p>
+</div>
+<div>
+<h3>Le fonti, in ordine di importanza</h3>
+<ol class="src">
+<li><b>Anomalie dei sensori</b>: zone secche, ristagni, sbalzi termici.</li>
+<li><b>Regole agronomiche</b>: fabbisogni delle piante contro le condizioni del campo.</li>
+<li><b>Effetti collaterali</b>: ogni soluzione testata genera nuovi problemi. È la fonte che cresce da sola.</li>
+<li><b>Community e aziende</b>: problemi proposti, votati, sponsorizzati.</li>
+<li><b>Varianti AI</b>: nuove combinazioni, filtrate dal curatore.</li>
+</ol>
+</div>
+</div></section>
+
+<section class="band" id="validazione" style="background:var(--panel)"><div class="wrap two">
+<div>
+<h2>Tre filtri virtuali, poi la terra</h2>
+<p>I controlli automatici scartano ciò che non si può costruire. La simulazione produce una previsione numerica con incertezza. La revisione AI critica, segnala rischi e casi limite: <b>l'AI fa da revisore, non da giudice</b>.</p>
+<p>Al campo arrivano solo i selezionati, nei posti dichiarati per stagione, con una zona di controllo identica accanto.</p>
+</div>
+<div class="funnel" id="funnel"></div>
+</div></section>
+
+<section class="band" id="punteggio"><div class="wrap two">
+<div>
+<h2>Vince ciò che funziona, e chi l'aveva previsto</h2>
+<div class="bars" id="bars"></div>
+<p class="note">Pesi indicativi della stagione 1, da tarare.</p>
+</div>
+<div>
+<h3>Il badge</h3>
+<p>Una soluzione porta il numero di campi in cui ha superato la prova sul totale di quelli in cui è stata provata.</p>
+<div class="badge">Fieldproof <em>2/2</em></div>
+<p class="note" style="margin-top:12px">Un oggetto che regge a Faedis ma cede alle gelate di Costalunga non è un fallimento: è un dato.</p>
+</div>
+</div></section>
+
+<section class="band" id="campi" style="background:var(--panel)"><div class="wrap">
+<h2>Sei orti, dal livello del mare alle Prealpi</h2>
+<div class="seasons">
+<div class="season s1"><h3>Stagione 1 · 2027</h3><div class="chips"><span>Costalunga ~600 m</span><span>Faedis ~127 m</span></div></div>
+<div class="season"><h3>Stagione 2</h3><div class="chips"><span>OrtoDIo, Ronchi dei Legionari <small>orto fondatore</small></span><span>Fabio e Sara, Ronchi dei Legionari</span><span>Laboratorio 4, Vito d'Asio</span><span>Fabio Tommasino, Tarcento</span></div></div>
+</div>
+<p>Ogni campo ha una scheda (quota, suolo, esposizione, clima), un rilievo del terreno, un kit sensori uguale agli altri, un accordo scritto con chi lo ospita e un numero di posti per stagione. Le quote dei campi della stagione 2 sono da rilevare.</p>
+</div></section>
+
+<section class="band" id="scelte"><div class="wrap">
+<h2>Prima abbiamo allargato, poi abbiamo tagliato</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Idea</th><th>Decisione</th><th>Perché</th></tr></thead>
+<tbody id="choices"></tbody>
+</table></div>
+</div></section>
+
+<section class="band" id="architettura" style="background:var(--panel)"><div class="wrap">
+<h2>Un nucleo di simulazione, due modi di usarlo</h2>
+<div class="arch">
+<div class="box"><b>Campi reali</b><span>Sensori della rete, rilievo del terreno, osservazioni del curatore</span></div>
+<div class="arr" aria-hidden="true">→</div>
+<div class="box"><b>Dati JSON</b><span>Campo, Problema, Soluzione, Prova, validati dagli schemi</span></div>
+<div class="arr" aria-hidden="true">→</div>
+<div class="box core"><b>Nucleo di simulazione</b><span>TypeScript, deterministico, griglia di celle da 0,5 m</span></div>
+<div class="arr" aria-hidden="true">→</div>
+<div class="box"><b>Gioco web</b><span>Browser, griglia 2D; 3D con Three.js dalla stagione 2</span></div>
+<div class="box"><b>Arena AI</b><span>Node da riga di comando, agenti in loop, modelli cloud e locali</span></div>
+</div>
+<p style="margin-top:18px">Regola d'oro: <b>il motore simula la scheda, il modello 3D è solo aspetto.</b> Così gli oggetti dei giocatori restano confrontabili e generabili anche da un modello locale. Sviluppo: architettura e specifiche con Claude, compiti piccoli e definiti al modello locale.</p>
+</div></section>
+
+<section class="band" id="roadmap"><div class="wrap">
+<h2>Si parte dall'acqua</h2>
+<p>Primo dominio: l'acqua. È misurabile, è legata ai terrazzamenti e dà risultati in una stagione.</p>
+<ul class="road" id="road"></ul>
+</div></section>
+
+<section class="band" id="aperto" style="background:var(--panel)"><div class="wrap two">
+<div>
+<h2>Decisioni aperte</h2>
+<ul>
+<li>Licenza dei progetti inviati (proposta: CC BY-SA)</li>
+<li>Posti per campo nella stagione 1 (proposta: 3-4)</li>
+<li>Standard del kit sensori per tutti i campi</li>
+<li>Accordo tipo con chi ospita un campo</li>
+<li>Disponibilità di marchio e dominio "Fieldproof"</li>
+<li>Conferma del client in TypeScript web al posto di Godot</li>
+</ul>
+</div>
+<div>
+<h2>Rischi</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Rischio</th><th>Mitigazione</th></tr></thead>
+<tbody id="risks"></tbody>
+</table></div>
+</div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+<p><b>Fieldproof</b> è la piattaforma e la rete dei campi. <b>OrtoDIo</b> è l'orto fondatore e la linea dei semi antichi.</p>
+<p>Modello completo, schemi JSON e storico delle decisioni: <a href="https://github.com/GODENERGON/Fieldproof">github.com/GODENERGON/Fieldproof</a> · versione 0.1, dicembre 2026</p>
+</div></footer>
+
+<script>
+{
+const steps=[
+["Problema","Dal campo o dal motore dei problemi"],
+["Progetto","Modello 3D e scheda regole"],
+["Prova virtuale","Controlli, simulazione, AI"],
+["Selezione","Pochi posti per campo"],
+["Prova sul campo","Con zona di controllo"],
+["Verdetto","Misurato contro previsto"],
+["Calibrazione","Il gemello impara"]
+];
+const detail=[
+"Nasce dai sensori e dalle osservazioni, o dal motore che combina campo, coltura, periodo, obiettivo e vincolo.",
+"Il giocatore crea l'oggetto: un modello 3D per l'aspetto e una scheda JSON con effetti, materiali, costo e la sua previsione.",
+"Controlli automatici, poi la simulazione con una previsione numerica, poi la revisione critica dell'AI.",
+"Ogni campo dichiara i suoi posti per stagione. Sceglie il curatore, la community vota.",
+"L'autore produce e spedisce. Stesso protocollo per tutti, zona identica senza l'oggetto accanto.",
+"Punteggio, badge e scheda pubblica dei risultati, anche quando sono negativi.",
+"Lo scarto corregge il gemello del campo; gli effetti collaterali diventano nuovi problemi."
+];
+document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="card"><span class="tag">${i+1}</span><h3>${s[0]}</h3><p>${detail[i]}</p></div>`).join('');
+
+const svg=document.getElementById('cycsvg');
+const draw=()=>{
+const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+let out='';const n=steps.length;
+const node=(x,y,i)=>{const f=i===4;return `<circle cx="${x}" cy="${y}" r="20" fill="${f?'#f2b705':'#ffffff'}" stroke="${f?'#f2b705':'#9fd0f5'}" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" font-weight="700" fill="#14241a">${i+1}</text>`};
+if(W>=760){
+const cx=W/2,cy=H/2,rx=Math.min(W/2-220,380),ry=H/2-80;
+out+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#9fd0f5" stroke-width="3" stroke-dasharray="10 10" class="flow" style="animation:flow 2s linear infinite"/>`;
+out+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx*.52}" ry="${ry*.52}" fill="#2f7a46"/>`;
+out+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="${W<820?22:28}" font-weight="700" fill="#ffffff" style="font-family:'Barlow Condensed',sans-serif">La terra è il giudice</text>`;
+out+=`<text x="${cx}" y="${cy+22}" text-anchor="middle" font-size="14" fill="#dbe9df">ogni verdetto calibra il gemello</text>`;
+steps.forEach((s,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;const x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);const c=Math.cos(a);
+let tx=x,ty=y,anc='middle';
+const sn=Math.sin(a);if(sn<-.8){ty=y-42}else if(sn>.8){ty=y+40}else if(c>0){tx=x+30;anc='start';ty=y-2}else{tx=x-30;anc='end';ty=y-2}
+out+=node(x,y,i);
+out+=`<text x="${tx}" y="${ty}" text-anchor="${anc}" font-size="16" font-weight="600" fill="#ffffff">${s[0]}</text><text x="${tx}" y="${ty+18}" text-anchor="${anc}" font-size="14" fill="#cfe1d4">${s[1]}</text>`;});
+}else{
+const x=34,top=34,gap=(H-68)/(n-1);
+out+=`<path d="M${x} ${top} V${top+gap*(n-1)}" stroke="#9fd0f5" stroke-width="3" stroke-dasharray="10 10" fill="none" class="flow" style="animation:flow 2s linear infinite"/>`;
+out+=`<path d="M${x-20} ${top+gap*(n-1)} H${x-26} V${top} H${x-20}" stroke="#f2b705" stroke-width="2" fill="none"/>`;
+steps.forEach((s,i)=>{const y=top+gap*i;out+=node(x,y,i)+`<text x="${x+34}" y="${y-2}" font-size="16" font-weight="600" fill="#ffffff">${s[0]}</text><text x="${x+34}" y="${y+16}" font-size="14" fill="#cfe1d4">${s[1]}</text>`});
+}
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=out;};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+document.getElementById('ticks').innerHTML=Array.from({length:40},()=>'<i></i>').join('');
+
+const fun=[["Tutte le proposte",100,"#5a7f69"],["Superano i controlli",74,"#2f7a46"],["Simulazione convincente",50,"#1f78c1"],["Revisione AI superata",34,"#1f5a8a"],["Posti sul campo",16,"#f2b705"]];
+document.getElementById('funnel').innerHTML=fun.map(f=>`<div style="width:${f[1]}%;background:${f[2]};${f[2]==='#f2b705'?'color:#14241a':''}">${f[0]}</div>`).join('')+'<p class="note" style="text-align:center">Proporzioni illustrative</p>';
+
+const sc=[["Efficacia contro il controllo",50],["Precisione della previsione",20],["Costo e materiali",15],["Durata ed effetti collaterali",15]];
+document.getElementById('bars').innerHTML=sc.map(s=>`<div class="row"><span>${s[0]}</span><div class="bar"><i style="width:${s[1]*2}%"></i></div><span class="v">${s[1]}%</span></div>`).join('');
+
+const ch=[
+["Ciclo problema → campo → calibrazione","ok","Tenuta, è il cuore","Nessun altro la può copiare"],
+["Validazione a tre filtri","ok","Tenuta","L'AI da sola non è affidabile sulla fisica"],
+["Zona di controllo","ok","Tenuta","Senza controllo il risultato non dice nulla"],
+["Leghe Umani e Macchine","ok","Stagione 1","L'arena costa poco e fa notizia"],
+["Primo dominio: acqua","ok","Tenuta","Misurabile, legata ai terrazzamenti"],
+["Simulazione a griglia 2D","ok","Tenuta","Il valore è nelle regole, non nella grafica"],
+["Pronostici sui verdetti","wait","Versione 1.5","Ottimi per l'attesa, non indispensabili"],
+["Lega Aziende","wait","Stagione 2","Serve prima credibilità del campo"],
+["Vista 3D e import glTF completo","wait","Stagione 2","Costosa; la scheda basta per simulare"],
+["Kit sensori per test a casa","wait","Rinviato","È un prodotto hardware a sé"],
+["Albero dei remix con crediti","wait","Rinviato","Utile quando ci sarà volume"],
+["Realtà aumentata nell'orto","wait","Rinviata","Bella, non necessaria al ciclo"],
+["Valuta di gioco","cut","Tagliata","Complessità senza valore per il ciclo"],
+["Token e blockchain","cut","Tagliati","Attrito e sfiducia"]
+];
+document.getElementById('choices').innerHTML=ch.map(c=>`<tr><td>${c[0]}</td><td class="${c[1]}">${c[2]}</td><td>${c[3]}</td></tr>`).join('');
+
+const rd=[
+["Stagione 0","inverno 2026-27","Schede di Costalunga e Faedis, sensori, prototipo del simulatore dell'acqua.","Prova: l'acqua scorre tra le terrazze in modo credibile e divertente."],
+["Sfida zero","primavera 2027","Prima sfida pubblica senza gioco: pagina, regole, scheda, premio.","Prova: almeno 10 proposte serie da sconosciuti."],
+["Stagione 1","2027","Gioco v1 in 2D, leghe Umani e Macchine, posti sul campo nei 2 orti.","Prova: primi verdetti pubblicati, precisione del gemello misurata."],
+["Stagione 2","2028","Quattro nuovi campi, lega Aziende, vista 3D, pronostici.","Prova: prime soluzioni Fieldproof n/6."]
+];
+document.getElementById('road').innerHTML=rd.map(r=>`<li><div class="when">${r[0]}<small>${r[1]}</small></div><div><p>${r[2]}</p><p class="ok">${r[3]}</p></div></li>`).join('');
+
+const rk=[
+["Pochi partecipanti","Sfida zero prima del gioco; l'arena AI produce contenuto anche senza pubblico"],
+["Una stagione è rumorosa","Zona di controllo, più campi, ripetizione negli anni"],
+["Gemello impreciso all'inizio","Precisione pubblica che migliora: diventa parte del racconto"],
+["Carico sul curatore","Posti limitati, protocollo standard, sensori automatici"],
+["Credibilità con le aziende","Risultati sempre pubblicati; prove sponsorizzate etichettate"]
+];
+document.getElementById('risks').innerHTML=rk.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

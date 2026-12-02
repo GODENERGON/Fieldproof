@@ -1,0 +1,16 @@
+{
+  "id": "faedis",
+  "nome": "Faedis",
+  "localita": "Faedis (UD)",
+  "custode": "Denis Mocchiutti",
+  "stato": "in-rilievo",
+  "stagione_attivazione": 2027,
+  "quota_m": 127,
+  "esposizione": null,
+  "suolo": null,
+  "terrazzamenti": false,
+  "clima": { "pioggia_annua_mm": null, "ultima_gelata_media": null, "prima_gelata_media": null, "fonte": null },
+  "griglia": { "lato_cella_m": 0.5, "larghezza": 0, "altezza": 0, "file_quote": null },
+  "sensori": [],
+  "posti_per_stagione": 4
+}

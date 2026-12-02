@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GODENERGON/Fieldproof/schemas/campo.schema.json",
+  "title": "Campo",
+  "description": "Un orto reale della rete Fieldproof.",
+  "type": "object",
+  "required": ["id", "nome", "localita", "stato", "griglia"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "examples": ["costalunga"] },
+    "nome": { "type": "string" },
+    "localita": { "type": "string" },
+    "custode": { "type": "string", "description": "Chi ospita e segue il campo" },
+    "stato": { "enum": ["da-attivare", "in-rilievo", "attivo", "sospeso"] },
+    "stagione_attivazione": { "type": "integer" },
+    "quota_m": { "type": ["number", "null"] },
+    "esposizione": { "type": ["string", "null"], "examples": ["S", "SE"] },
+    "suolo": { "type": ["string", "null"], "examples": ["franco-argilloso"] },
+    "terrazzamenti": { "type": "boolean" },
+    "clima": {
+      "type": "object",
+      "properties": {
+        "pioggia_annua_mm": { "type": ["number", "null"] },
+        "ultima_gelata_media": { "type": ["string", "null"], "description": "MM-DD" },
+        "prima_gelata_media": { "type": ["string", "null"], "description": "MM-DD" },
+        "fonte": { "type": ["string", "null"] }
+      }
+    },
+    "griglia": {
+      "type": "object",
+      "required": ["lato_cella_m", "larghezza", "altezza"],
+      "properties": {
+        "lato_cella_m": { "type": "number", "default": 0.5 },
+        "larghezza": { "type": "integer" },
+        "altezza": { "type": "integer" },
+        "file_quote": { "type": ["string", "null"], "description": "Heightmap ricavata dal rilievo" }
+      }
+    },
+    "sensori": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "tipo"],
+        "properties": {
+          "id": { "type": "string" },
+          "tipo": { "enum": ["umidita-suolo", "temperatura-aria", "temperatura-suolo", "pioggia", "luce", "vento", "livello-acqua"] },
+          "cella": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 }
+        }
+      }
+    },
+    "posti_per_stagione": { "type": "integer", "minimum": 0 }
+  }
+}

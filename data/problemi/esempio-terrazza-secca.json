@@ -1,0 +1,23 @@
+{
+  "id": "esempio-terrazza-secca",
+  "titolo": "La terrazza che si secca a luglio (esempio)",
+  "tipo": "virtuale",
+  "fonte": "sensori",
+  "campo": "costalunga",
+  "zona": "terrazza-3",
+  "dominio": "acqua",
+  "coltura": "fagioli",
+  "periodo": { "da": "07-01", "a": "08-15" },
+  "metrica": { "nome": "giorni di stress idrico", "unita": "giorni", "verso": "min", "valore_partenza": null, "obiettivo": 0 },
+  "vincoli": {
+    "costo_max_eur": 30,
+    "materiale_max_kg": 1,
+    "ingombro_max_celle": 4,
+    "corrente": false,
+    "materiali_ammessi": ["PETG", "pietra", "legno", "materiali di recupero"],
+    "altro": ["nessun intervento manuale per tutta la durata"]
+  },
+  "posti_campo": 0,
+  "sponsor": null,
+  "origine": null
+}

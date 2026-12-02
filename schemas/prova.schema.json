@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GODENERGON/Fieldproof/schemas/prova.schema.json",
+  "title": "Prova",
+  "description": "Prova sul campo di una Soluzione, con zona di controllo.",
+  "type": "object",
+  "required": ["id", "soluzione", "campo", "stagione", "zona_prova", "zona_controllo", "stato"],
+  "properties": {
+    "id": { "type": "string" },
+    "soluzione": { "type": "string" },
+    "campo": { "type": "string" },
+    "stagione": { "type": "integer" },
+    "zona_prova": { "type": "string" },
+    "zona_controllo": { "type": "string" },
+    "stato": { "enum": ["in-attesa-spedizione", "ricevuta", "installata", "in-corso", "conclusa", "annullata"] },
+    "inizio": { "type": ["string", "null"], "format": "date" },
+    "fine": { "type": ["string", "null"], "format": "date" },
+    "previsto": { "type": ["number", "null"], "description": "Dalla simulazione al momento dell'installazione" },
+    "misurato_prova": { "type": ["number", "null"] },
+    "misurato_controllo": { "type": ["number", "null"] },
+    "punteggio": {
+      "type": "object",
+      "properties": {
+        "efficacia": { "type": "number", "minimum": 0, "maximum": 100 },
+        "precisione": { "type": "number", "minimum": 0, "maximum": 100 },
+        "costo_materiali": { "type": "number", "minimum": 0, "maximum": 100 },
+        "durata_effetti": { "type": "number", "minimum": 0, "maximum": 100 },
+        "totale": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "superata": { "type": ["boolean", "null"] },
+    "note_curatore": { "type": "string" },
+    "foto": { "type": "array", "items": { "type": "string" } },
+    "nuovi_problemi": { "type": "array", "items": { "type": "string" }, "description": "Effetti collaterali trasformati in Problemi" }
+  }
+}

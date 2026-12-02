@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GODENERGON/Fieldproof/schemas/soluzione.schema.json",
+  "title": "Soluzione",
+  "description": "Il motore simula questa scheda; il modello 3D è solo aspetto.",
+  "type": "object",
+  "required": ["id", "nome", "problema", "autore", "lega", "ingombro", "effetti", "previsione"],
+  "properties": {
+    "id": { "type": "string" },
+    "nome": { "type": "string" },
+    "problema": { "type": "string", "description": "id del Problema" },
+    "autore": { "type": "string" },
+    "lega": { "enum": ["umani", "macchine", "aziende"] },
+    "licenza": { "type": "string", "default": "CC-BY-SA-4.0" },
+    "remix_di": { "type": ["string", "null"] },
+    "modello_3d": { "type": ["string", "null"], "description": "Percorso del file glTF/glb" },
+    "ingombro": {
+      "type": "object",
+      "required": ["celle"],
+      "properties": {
+        "celle": { "type": "array", "items": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 } },
+        "altezza_m": { "type": "number" }
+      }
+    },
+    "effetti": {
+      "type": "array",
+      "description": "Regole che il simulatore applica alle celle",
+      "items": {
+        "type": "object",
+        "required": ["tipo"],
+        "properties": {
+          "tipo": { "enum": ["raccoglie-acqua", "devia-acqua", "trattiene-umidita", "riduce-evaporazione", "fa-ombra", "isola-termicamente", "accumula-calore", "irriga"] },
+          "intensita": { "type": "number" },
+          "area": { "type": "array", "items": { "type": "array", "items": { "type": "integer" } } },
+          "capacita_l": { "type": "number" },
+          "direzione": { "enum": ["N", "S", "E", "O", null] }
+        }
+      }
+    },
+    "materiali": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["nome", "quantita", "unita"],
+        "properties": {
+          "nome": { "type": "string", "examples": ["PETG", "pietra", "legno di castagno"] },
+          "quantita": { "type": "number" },
+          "unita": { "type": "string" },
+          "recupero": { "type": "boolean" },
+          "adatto_contatto_colture": { "type": "boolean" }
+        }
+      }
+    },
+    "costo_eur": { "type": "number" },
+    "istruzioni": { "type": "string", "description": "Montaggio e installazione" },
+    "previsione": {
+      "type": "object",
+      "required": ["valore", "min", "max"],
+      "description": "Previsione dell'autore sulla metrica del problema",
+      "properties": { "valore": { "type": "number" }, "min": { "type": "number" }, "max": { "type": "number" } }
+    },
+    "validazione_virtuale": {
+      "type": "object",
+      "properties": {
+        "controlli": { "enum": ["superati", "falliti", "da-eseguire"] },
+        "simulazione": { "type": ["number", "null"] },
+        "revisione_ai": { "type": ["string", "null"] }
+      }
+    }
+  }
+}
